@@ -3161,3 +3161,12 @@ F–H → I (con migración). Cada ítem cerrado se documenta en §4.
 - ✅ **0050 aplicada por Gerardo** (SQL Editor; una 2da corrida dio "could not find valid entry for job" = ya estaba
   aplicada, sin efecto por la transacción). Verificado read_only: quedan 3 cron (espn, sportmonks, roster) y
   `avisos_sistema()` sin api-football.
+- Push de Gerardo (`c6fd2d0`); los 2 avisos ya no aparecen en la campanita (confirmado por Gerardo).
+
+### Cierre 2026-11-12 — pendientes para la próxima sesión
+- **Fuente para lo que se perdió con API-Football:** copas que ESPN no tiene (Copa y Supercopa de Bélgica, Supercopa
+  saudí, Copa del Golfo, Campeonato Árabe), algunos amistosos de clubes y estadísticas por jugador de copa. Descartado
+  por ahora un VPS con IP dedicada (costo + mantenimiento). Si se reactiva `sync-estadisticas`: arreglar antes el filtro
+  `proveedor_externo = 'api-football'`.
+- **Carpeta `escudos/` sin versionar:** decidir si va a git o al `.gitignore` (mirar antes qué contiene).
+- Servidor local cerrado; repo en sync con `origin/main` salvo este registro.
