@@ -19,7 +19,16 @@ En Claude Code **no hay memoria entre sesiones**, así que este protocolo es obl
 3. Rutina de cierre Git: `git add . && git commit -m "Sesión N: ..." && git push`.
 4. La sesión no se cierra hasta que `git push` terminó OK.
 
-**Última actualización:** 2026-11-06 (Sesión 21, cierre): **suspender / reactivar jugadores (0049)** — EN PRODUCCIÓN (ver §5,
+**Última actualización:** 2026-11-30 (Sesión 22, cierre): semis de Toluca (liguilla Liga MX) — no aparecían (cruce creado
+en SportMonks después del cron) y después con hora de relleno → **2ª sync diaria de SportMonks 12:30 UY (0051)** y **hora fijada
+a mano que la sync respeta (0052)**, ambas aplicadas, deployadas y verificadas. Manual de operación actualizado al 30/11 (HTML,
+PDF y artifact https://claude.ai/artifact/98QHDgkndyanqfMaLCFnRX). Detalle al final de §5.
+**📌 PRÓXIMA SESIÓN:** (1) verificar la 1ª corrida del mediodía (2026-12-01 15:30 UTC) en `sincronizaciones`; (2) semis
+de Toluca: si SportMonks ya publicó el horario oficial, `hora_fijada_a_mano` debería estar en `false`; (3) si Toluca pasa
+a la final (después del 6/12): que el partido entre y con hora real (si trae hora de relleno 00:00 UTC, corregir con el
+`update` documentado en 0052); (4) `npm run tipos:db` (columna nueva de 0052); (5) siguen: carpeta `escudos/`, QA de tickets
+con Maxi y Pedro, clave de `alexis`, fuente para copas chicas, PUNTOS DE CIERRE.
+**Antes:** 2026-11-06 (Sesión 21, cierre): **suspender / reactivar jugadores (0049)** — EN PRODUCCIÓN (ver §5,
 última entrada). Usuario nuevo `gerardo` (Admin). Perfil de `alexis` renombrado a "Alexis Agustín".
 **📌 PRÓXIMA SESIÓN:** (1) ~~suspender a Rodrigo Aguirre~~ hecho por Gerardo 2026-11-06 20:12 y verificado; (2) QA pendiente de tickets generales (0047) y de 0045/0046 con Maxi y Pedro; (3) `alexis`: la clave demo ya no anda —
 si Alexis no la recuerda, ponerle una nueva y pasársela a Gerardo; (4) PUNTOS DE CIERRE de abajo; (5) borrar la carpeta
@@ -3208,3 +3217,13 @@ F–H → I (con migración). Cada ítem cerrado se documenta en §4.
   abiertos de un suspendido siguen en Tickets (el manual dice cancelarlos).
 - PDF regenerado (Chrome headless, 7 págs.): `planeacion/instructivos/Manual-Operacion-Football-First.pdf`. El artifact
   publicado el 5/10 (https://claude.ai/artifact/98QHDgkndyanqfMaLCFnRX) sigue con la versión vieja.
+
+### Cierre 2026-11-30 (Sesión 22) — pendientes para la próxima sesión
+- Verificar la 1ª corrida de `sync-partidos-sportmonks-mediodia` (2026-12-01 15:30 UTC) en `sincronizaciones`.
+- Semis de Toluca (fixtures 19902653 / 19902651): mirar si SportMonks ya trae la hora oficial (la marca
+  `hora_fijada_a_mano` pasa sola a `false`). Si Toluca pasa a la final: que entre y con hora real.
+- `npm run tipos:db` (falta la columna `hora_fijada_a_mano` en `lib/supabase/tipos-db.ts`; la app no la usa).
+- Siguen de antes: carpeta `escudos/` (sin versionar), QA de tickets con Maxi y Pedro (0045–0047), clave de `alexis`,
+  fuente para lo que se perdió con API-Football, PUNTOS DE CIERRE (recuperar contraseña, auditorías, cuenta de Prueba,
+  contacto de Mazdesign en el manual).
+- Repo en sync con `origin/main` salvo este cierre.
