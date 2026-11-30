@@ -3170,3 +3170,19 @@ F–H → I (con migración). Cada ítem cerrado se documenta en §4.
   `proveedor_externo = 'api-football'`.
 - **Carpeta `escudos/` sin versionar:** decidir si va a git o al `.gitignore` (mirar antes qué contiene).
 - Servidor local cerrado; repo en sync con `origin/main` salvo este registro.
+
+### 2026-11-30 — Semis de Toluca (liguilla Liga MX) no aparecían
+- Aviso de la agencia: no se veían los partidos de Toluca de esta semana. Causa: los cruces de semifinal (Toluca vs Cruz
+  Azul, 1/12 y 4/12 21:00 UY) se crearon en SportMonks DESPUÉS del cron de las 03:30 UTC del 30/11 (los cuartos vs Atlas
+  sí estaban). `fixtures/between/.../{teamId}` solo devuelve partidos con el equipo ya asignado → no es bug de código.
+- Sync corrida a mano (POST a la función con `x-sync-secret`): `ok`, 45 registros; verificado en `proximos_partidos` y
+  `agenda_anual` (las 2 semis con estadio).
+- Final: entra sola si Toluca pasa (si queda afuera, SportMonks nunca lo lista en la final). Hay ~5 días entre la vuelta de
+  semis y la final, así que el cron diario alcanza. Limitación conocida: hasta 1 día de atraso cuando un cruce se define de
+  un día para otro.
+- **Decisión de Gerardo: 2ª corrida diaria.** Migración `0051_cron_sportmonks_mediodia.sql` (job
+  `sync-partidos-sportmonks-mediodia`, 15:30 UTC = 12:30 UY; la de 03:30 UTC queda igual). Manual de operación actualizado
+  ("00:30 y 12:30"). ✅ **0051 aplicada por Gerardo** (jobid 77). Verificado read_only en `cron.job`: activo, `30 15 * * *`,
+  apunta a `sync-partidos-sportmonks` con el secreto del Vault. Quedan 4 cron (roster, sportmonks diario, espn-uruguay,
+  sportmonks mediodía). ⏳ Falta ver la 1ª corrida en `sincronizaciones` (2026-12-01 15:30 UTC) y regenerar el PDF del
+  manual si se le pasa a la agencia.
