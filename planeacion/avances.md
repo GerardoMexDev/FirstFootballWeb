@@ -3195,8 +3195,10 @@ F–H → I (con migración). Cada ítem cerrado se documenta en §4.
   trae la misma hora, libera la marca sola). 0052 corrige las 2 semis (fixtures 19902653 / 19902651).
 - Verificado: 226/226 tests (5 nuevos), tsc sin errores nuevos; 0052 probada en prod dentro de un rollback (Management
   API): ida Wed 02/12 23:00 UY, vuelta Sun 06/12 00:00 UY, agenda 2/12 y 6/12, 2 marcadas; después, la columna no existe.
-- ⏳ Gerardo: (1) aplicar 0052 (SQL Editor); (2) ENSEGUIDA `npm run deploy:funcion -- sync-partidos-sportmonks` (si
-  corre la función vieja entre medio, vuelve la hora de relleno); (3) push. Claude verifica después.
+- ✅ Gerardo aplicó 0052, deployó `sync-partidos-sportmonks` e hizo push (`ff72551`). Verificado `read_only`: ida Wed
+  02/12 23:00 UY, vuelta Sun 06/12 00:00 UY, ambas `hora_fijada_a_mano = true`. Sync corrida a mano después (`ok`, 41
+  registros): las horas NO se pisaron (`sincronizado_en` 19:47 UTC, misma hora). Cuando SportMonks publique el horario
+  oficial igual, la marca pasa a `false` sola.
 - Pendiente menor: `npm run tipos:db` para que `tipos-db.ts` tenga la columna (la app no la usa).
 
 ### 2026-11-30 — Manual de operación actualizado (borrador del 5/10 → 30/11)
