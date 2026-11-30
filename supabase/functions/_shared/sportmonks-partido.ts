@@ -60,6 +60,31 @@ export function normalizarFixture(fixture: FixtureSportmonks, nuestroTeamId: str
 }
 
 /**
+ * Horario a guardar cuando un partido tiene la hora fijada a mano (`partidos.hora_fijada_a_mano`,
+ * 0052). Caso real 2026-11-30: SportMonks cargó las semis de la liguilla (Toluca vs Cruz Azul)
+ * con una hora de relleno (00:00 UTC, día equivocado) antes de que la liga publicara los
+ * horarios; Mazdesign la corrige a mano y la sync no la tiene que volver a pisar.
+ *
+ * - Sin hora a mano: manda SportMonks.
+ * - Con hora a mano y SportMonks todavía distinto: se conserva la de mano.
+ * - Con hora a mano y SportMonks ya igual: la fuente se puso al día → se libera la marca y
+ *   desde ahí vuelve a mandar SportMonks (si después cambia el horario, entra solo).
+ */
+export function resolverInicio(
+  existente: { inicio_utc: string | null; hora_fijada_a_mano: boolean | null } | null,
+  inicioSportmonks: string | null,
+): { inicioUtc: string | null; horaFijadaAMano: boolean } {
+  if (!existente?.hora_fijada_a_mano || !existente.inicio_utc) {
+    return { inicioUtc: inicioSportmonks, horaFijadaAMano: false };
+  }
+  const mismaHora =
+    inicioSportmonks !== null && new Date(inicioSportmonks).getTime() === new Date(existente.inicio_utc).getTime();
+  return mismaHora
+    ? { inicioUtc: inicioSportmonks, horaFijadaAMano: false }
+    : { inicioUtc: existente.inicio_utc, horaFijadaAMano: true };
+}
+
+/**
  * Traduce el campo `state.state` de un fixture de SportMonks (referencia completa: `GET
  * /states`, consultada en vivo 2026-09-16) al enum `estado_partido` de la base. Mismo criterio
  * que `_shared/estado-partido.ts` y `mapearEstadoEspn`: lo no contemplado (cancelado, walkover,

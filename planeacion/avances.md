@@ -3186,6 +3186,19 @@ F–H → I (con migración). Cada ítem cerrado se documenta en §4.
   apunta a `sync-partidos-sportmonks` con el secreto del Vault. Quedan 4 cron (roster, sportmonks diario, espn-uruguay,
   sportmonks mediodía). ⏳ Falta ver la 1ª corrida en `sincronizaciones` (2026-12-01 15:30 UTC).
 
+### 2026-11-30 — Horario de las semis de Toluca mal (hora de relleno de SportMonks) → 0052
+- Aviso de Gerardo: la ida es mié 2/12 20:00 MX (23:00 UY) y la vuelta sáb 5/12 21:00 MX (dom 6/12 00:00 UY); la web
+  mostraba mar 1/12 y vie 4/12 21:00 UY. SportMonks tenía `2026-12-02 00:00:00` / `2026-12-05 00:00:00` (relleno, sin
+  horario oficial publicado); ESPN tenía 2/12 y 5/12 con `timeValid=false`. Ninguna fuente tenía la hora oficial.
+- Decisión de Gerardo: corrección a mano que la sync respete. Columna `partidos.hora_fijada_a_mano` (0052) +
+  `resolverInicio()` en `_shared/sportmonks-partido.ts` (con hora a mano, la sync conserva `inicio_utc`; cuando SportMonks
+  trae la misma hora, libera la marca sola). 0052 corrige las 2 semis (fixtures 19902653 / 19902651).
+- Verificado: 226/226 tests (5 nuevos), tsc sin errores nuevos; 0052 probada en prod dentro de un rollback (Management
+  API): ida Wed 02/12 23:00 UY, vuelta Sun 06/12 00:00 UY, agenda 2/12 y 6/12, 2 marcadas; después, la columna no existe.
+- ⏳ Gerardo: (1) aplicar 0052 (SQL Editor); (2) ENSEGUIDA `npm run deploy:funcion -- sync-partidos-sportmonks` (si
+  corre la función vieja entre medio, vuelve la hora de relleno); (3) push. Claude verifica después.
+- Pendiente menor: `npm run tipos:db` para que `tipos-db.ts` tenga la columna (la app no la usa).
+
 ### 2026-11-30 — Manual de operación actualizado (borrador del 5/10 → 30/11)
 - Agregado lo que salió después del 5/10: conteo mensual de diseños (0044/0046), el Diseñador crea tickets (0045), tickets
   generales (0047), suspender/reactivar jugadores (0049), 2ª sync de SportMonks a las 12:30 (0051), amistosos solo por ESPN.

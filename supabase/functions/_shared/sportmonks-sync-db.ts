@@ -9,7 +9,7 @@
  * Football First (Fase 1). Extraído de `sync-partidos-sportmonks/index.ts` 2026-09-16 para
  * evitar duplicar esta lógica en el script de backfill.
  */
-import { normalizarFixture, convocadoEnLineups, extraerEstadisticaSportmonks } from './sportmonks-partido.ts';
+import { normalizarFixture, convocadoEnLineups, extraerEstadisticaSportmonks, resolverInicio } from './sportmonks-partido.ts';
 import { zonaDePais } from './zona-pais.ts';
 import type { FixtureSportmonks } from './sportmonks.ts';
 
@@ -114,22 +114,25 @@ export async function sincronizarFixture(
   // (que juega en ese país) es la fuente más confiable; zona-por-país queda de respaldo.
   const zona = club.zonaHoraria ?? zonaDePais(competenciaPais) ?? null;
 
-  const inicioMs = p.inicioUtc ? new Date(p.inicioUtc).getTime() : null;
-  const tentativo = inicioMs !== null && inicioMs - Date.now() > NOVENTA_DIAS_MS;
-
   const { data: existente, error: errBuscar } = await supabase
     .from('partidos')
-    .select('id, estadio, ciudad, zona_horaria_evento')
+    .select('id, estadio, ciudad, zona_horaria_evento, inicio_utc, hora_fijada_a_mano')
     .eq('proveedor_externo', PROVEEDOR)
     .eq('id_externo', p.fixtureId)
     .maybeSingle();
   if (errBuscar) throw errBuscar;
 
+  // Hora corregida a mano (0052): no se pisa con la de SportMonks hasta que coincidan.
+  const { inicioUtc, horaFijadaAMano } = resolverInicio(existente, p.inicioUtc);
+  const inicioMs = inicioUtc ? new Date(inicioUtc).getTime() : null;
+  const tentativo = inicioMs !== null && inicioMs - Date.now() > NOVENTA_DIAS_MS;
+
   const fila = {
     competencia_id: competenciaId,
     club_local_id: clubLocalId,
     club_visitante_id: clubVisitanteId,
-    inicio_utc: p.inicioUtc,
+    inicio_utc: inicioUtc,
+    hora_fijada_a_mano: horaFijadaAMano,
     // estadio/ciudad/zona solo MEJORAN: no se pisan con NULL si ya los teníamos (mismo
     // criterio que sync-partidos y sync-fixtures-espn).
     zona_horaria_evento: zona ?? existente?.zona_horaria_evento ?? null,

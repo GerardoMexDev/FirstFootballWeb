@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizarFixture, mapearEstadoSportmonks, convocadoEnLineups, extraerEstadisticaSportmonks } from './sportmonks-partido.ts';
+import { normalizarFixture, mapearEstadoSportmonks, convocadoEnLineups, extraerEstadisticaSportmonks, resolverInicio } from './sportmonks-partido.ts';
 import type { FixtureSportmonks } from './sportmonks.ts';
 
 /** Recorte real de `/fixtures/between/.../967?include=...` (derby Atlante vs Toluca, verificado en vivo 2026-09-16). */
@@ -191,4 +191,40 @@ test('extraerEstadisticaSportmonks: suplente (type_id 12) que sí entró → tit
   const e = extraerEstadisticaSportmonks(lineup, [], '1');
   assert.equal(e?.titular, false);
   assert.equal(e?.minutos, 20);
+});
+
+// --- resolverInicio (0052): hora fijada a mano que la sync no pisa ---
+const RELLENO = '2026-12-02T00:00:00.000Z'; // hora de relleno de SportMonks (caso real semis Toluca)
+const OFICIAL = '2026-12-03T02:00:00.000Z'; // 2/12 20:00 México, corregida a mano
+
+test('resolverInicio: partido nuevo (sin fila) -> manda SportMonks', () => {
+  assert.deepEqual(resolverInicio(null, RELLENO), { inicioUtc: RELLENO, horaFijadaAMano: false });
+});
+
+test('resolverInicio: sin marca a mano -> manda SportMonks aunque cambie', () => {
+  assert.deepEqual(
+    resolverInicio({ inicio_utc: '2026-12-01T00:00:00+00:00', hora_fijada_a_mano: false }, RELLENO),
+    { inicioUtc: RELLENO, horaFijadaAMano: false },
+  );
+});
+
+test('resolverInicio: marca a mano y SportMonks con la hora de relleno -> se conserva la de mano', () => {
+  assert.deepEqual(
+    resolverInicio({ inicio_utc: '2026-12-03T02:00:00+00:00', hora_fijada_a_mano: true }, RELLENO),
+    { inicioUtc: '2026-12-03T02:00:00+00:00', horaFijadaAMano: true },
+  );
+});
+
+test('resolverInicio: marca a mano y SportMonks ya con la misma hora (otro formato) -> se libera la marca', () => {
+  assert.deepEqual(
+    resolverInicio({ inicio_utc: '2026-12-03T02:00:00+00:00', hora_fijada_a_mano: true }, OFICIAL),
+    { inicioUtc: OFICIAL, horaFijadaAMano: false },
+  );
+});
+
+test('resolverInicio: marca a mano y SportMonks sin hora -> se conserva la de mano', () => {
+  assert.deepEqual(
+    resolverInicio({ inicio_utc: OFICIAL, hora_fijada_a_mano: true }, null),
+    { inicioUtc: OFICIAL, horaFijadaAMano: true },
+  );
 });
