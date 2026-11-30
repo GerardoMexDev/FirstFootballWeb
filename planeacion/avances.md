@@ -3184,5 +3184,12 @@ F–H → I (con migración). Cada ítem cerrado se documenta en §4.
   `sync-partidos-sportmonks-mediodia`, 15:30 UTC = 12:30 UY; la de 03:30 UTC queda igual). Manual de operación actualizado
   ("00:30 y 12:30"). ✅ **0051 aplicada por Gerardo** (jobid 77). Verificado read_only en `cron.job`: activo, `30 15 * * *`,
   apunta a `sync-partidos-sportmonks` con el secreto del Vault. Quedan 4 cron (roster, sportmonks diario, espn-uruguay,
-  sportmonks mediodía). ⏳ Falta ver la 1ª corrida en `sincronizaciones` (2026-12-01 15:30 UTC) y regenerar el PDF del
-  manual si se le pasa a la agencia.
+  sportmonks mediodía). ⏳ Falta ver la 1ª corrida en `sincronizaciones` (2026-12-01 15:30 UTC).
+
+### 2026-11-30 — Manual de operación actualizado (borrador del 5/10 → 30/11)
+- Agregado lo que salió después del 5/10: conteo mensual de diseños (0044/0046), el Diseñador crea tickets (0045), tickets
+  generales (0047), suspender/reactivar jugadores (0049), 2ª sync de SportMonks a las 12:30 (0051), amistosos solo por ESPN.
+  Tabla de cargos y "Qué pedirle a Mazdesign" al día. Ojo verificado: `tickets_vista` NO filtra `activo` → los tickets
+  abiertos de un suspendido siguen en Tickets (el manual dice cancelarlos).
+- PDF regenerado (Chrome headless, 7 págs.): `planeacion/instructivos/Manual-Operacion-Football-First.pdf`. El artifact
+  publicado el 5/10 (https://claude.ai/artifact/98QHDgkndyanqfMaLCFnRX) sigue con la versión vieja.

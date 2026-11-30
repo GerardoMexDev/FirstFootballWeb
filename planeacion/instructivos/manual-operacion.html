@@ -128,7 +128,7 @@ td b { white-space: nowrap; }
 
 <main class="hoja">
   <div class="marca"><i></i>Football First</div>
-  <span class="borrador">Borrador preliminar · 5 de octubre de 2026</span>
+  <span class="borrador">Borrador preliminar · actualizado al 30 de noviembre de 2026</span>
   <h1>Manual de <em>operación</em></h1>
   <p class="bajada">Cómo se usa la web en el día a día, de dónde salen los datos y qué hacer cuando algo no aparece o una fuente deja de actualizarse.</p>
 
@@ -144,7 +144,7 @@ td b { white-space: nowrap; }
   </nav>
 
   <h2 id="rutina">1. La rutina de cada mañana</h2>
-  <p>Las fuentes de datos se actualizan solas durante la madrugada. A las <b>04:00 de Uruguay</b> ya corrieron todas, así que lo que se ve al empezar el día es lo más nuevo que hay.</p>
+  <p>Las fuentes de datos se actualizan solas durante la madrugada. A las <b>04:00 de Uruguay</b> ya corrieron todas, así que lo que se ve al empezar el día es lo más nuevo que hay. Las 5 ligas se vuelven a actualizar a las <b>12:30</b>: conviene echar otro vistazo a Partidos después del mediodía, sobre todo en liguillas y playoffs.</p>
   <div class="rutina">
     <h3>Todos los días, al empezar</h3>
     <ol>
@@ -158,11 +158,12 @@ td b { white-space: nowrap; }
   <h3>Partidos</h3>
   <p>Los próximos partidos de los jugadores, agrupados por día, con la hora de Uruguay y la hora local de la sede. Los filtros de arriba separan <b>Match Day</b>, <b>Contenido</b> y <b>Selección</b>, y también Hoy, Esta semana e Internacional. Tocar una tarjeta de Match Day abre el detalle del partido.</p>
   <h3>Calendario</h3>
-  <p>El mes completo, con los mismos filtros. En <b>Match Day</b> cada partido tiene el color de su diseño (ver sección 3). En <b>Contenido</b> están los partidos de los jugadores de Contenido, sus cumpleaños, aniversarios, debuts y las fechas que mandó la agencia en el Excel, más los días especiales de First. Si el texto de una fecha se corta, se ve completo pasando el mouse por encima o tocándola en el celular.</p>
+  <p>El mes completo, con los mismos filtros. En <b>Match Day</b> cada partido tiene el color de su diseño (ver sección 3). En <b>Contenido</b> están los partidos de los jugadores de Contenido, sus cumpleaños, aniversarios, debuts y las fechas que mandó la agencia en el Excel, más los días especiales de First. Si el texto de una fecha se corta, se ve completo pasando el mouse por encima o tocándola en el celular. Los tickets generales aparecen el día de su entrega, marcados como "General". El Administrador y el Diseñador ven además, arriba, el recuadro del conteo de diseños del mes (ver sección 3).</p>
   <h3>Jugadores</h3>
   <p>La ficha de cada jugador: club, datos, estadísticas de la temporada, fechas señaladas y los botones de Fotografías y Match Day que abren sus carpetas de Dropbox. Desde la ficha se crea un ticket para una fecha puntual (un cumpleaños, un aniversario, otra fecha).</p>
+  <p><b>Suspender un jugador:</b> cuando la agencia deja de darle el servicio a un jugador, el Administrador o el Community Manager abren su ficha y, en "Estado del jugador", tocan <b>Suspender jugador</b>. Hay que escribir el motivo. Desde ese momento sus partidos y fechas dejan de aparecer en Partidos y en el Calendario, pero no se borra nada. Si tenía tickets abiertos, siguen en Tickets: conviene cancelarlos con el mismo motivo. Los suspendidos quedan en la sección <b>Suspendidos</b>, al pie de la página Jugadores, con la fecha, quién lo suspendió y el motivo. Con <b>Reactivar</b> vuelve tal como estaba, con los mismos servicios.</p>
   <h3>Tickets</h3>
-  <p>Todos los diseños pendientes, primero lo que vence antes y al final lo completado y lo cancelado. Están los automáticos de Match Day y los que se crean a mano.</p>
+  <p>Todos los diseños pendientes, primero lo que vence antes y al final lo completado y lo cancelado. Están los automáticos de Match Day y los que se crean a mano. Arriba está el botón <b>Nuevo ticket general</b>, para trabajos que no son de un jugador (ver sección 3).</p>
 
   <h2 id="matchday">3. Match Day y tickets</h2>
   <h3>Cada partido de Match Day es un ticket automático</h3>
@@ -184,7 +185,16 @@ td b { white-space: nowrap; }
   <h3>Partidos de la selección</h3>
   <p>Los partidos de Uruguay aparecen en el filtro Selección. Cuando convocan a un representado, el Administrador o el Community Manager tildan "Convocado" en la tarjeta del partido: desde ese momento el partido pasa a Match Day con su ticket automático.</p>
   <h3>Tickets a mano</h3>
-  <p>Para pedir algo puntual (una pieza extra, una aclaración), el Administrador o el Community Manager crean un ticket desde el partido o desde la ficha del jugador. El Diseñador lo marca como completado; quien lo creó, o el Administrador, lo puede cancelar.</p>
+  <p>Para pedir algo puntual, el Administrador, el Community Manager o el Diseñador crean un ticket. Hay tres tipos:</p>
+  <ul>
+    <li><b>De un partido</b> (una pieza extra, una aclaración): desde el detalle del partido de Match Day.</li>
+    <li><b>De una fecha del jugador</b> (un cumpleaños, un aniversario, otra fecha): desde la ficha del jugador. Vence 2 días antes de la fecha.</li>
+    <li><b>General</b>, sin jugador (una pieza de la agencia, un evento, un sponsor): con el botón <b>Nuevo ticket general</b> de la pantalla Tickets. Se escribe el asunto y la fecha de entrega, que es obligatoria. Vence ese mismo día.</li>
+  </ul>
+  <p>El Diseñador lo marca como completado. Lo puede cancelar quien lo creó o el Administrador. Para probar, cancelá el ticket en vez de completarlo: un ticket completado cuenta en el conteo de diseños.</p>
+  <h3>Conteo mensual de diseños</h3>
+  <p>Lo ven <b>solo el Administrador y el Diseñador</b>, en el recuadro de arriba del Calendario. Cuenta los diseños completados de cada período, que va <b>del 6 de un mes al 5 del siguiente</b>: los Match Day y los tickets a mano (de partido, de fecha y generales). Los cancelados y los vencidos sin hacer no cuentan. Un diseño cae en el período del día en que se tildó Completado.</p>
+  <p>"Ver detalle" abre la lista completa del período: totales por jugador (los tickets generales suman en una fila "General"), quién lo pidió, quién lo completó y los links a los períodos anteriores.</p>
 
   <h2 id="fuentes">4. De dónde salen los datos</h2>
   <p>La web junta varias fuentes. Una es paga y da los datos más completos; las otras son gratuitas y tienen límites. Todas se actualizan solas una vez por día, de madrugada. SportMonks además se actualiza una segunda vez al mediodía, para que los cruces de liguillas y playoffs que se definen de un día para otro aparezcan antes.</p>
@@ -230,7 +240,7 @@ td b { white-space: nowrap; }
   </ul>
 
   <h2 id="amistosos">5. Amistosos y partidos de último momento</h2>
-  <p>Los amistosos de clubes <b>no vienen en la API paga</b>: SportMonks solo cubre las ligas. Los traen las fuentes gratuitas, que los publican con muy poco tiempo, a veces el mismo día del partido. Por ejemplo, el amistoso Monterrey vs Toluca del 3 de octubre apareció ese mismo sábado.</p>
+  <p>Los amistosos de clubes <b>no vienen en la API paga</b>: SportMonks solo cubre las ligas. Los trae ESPN, la fuente gratuita, que los publica con muy poco tiempo, a veces el mismo día del partido. Por ejemplo, el amistoso Monterrey vs Toluca del 3 de octubre apareció ese mismo sábado.</p>
   <ul>
     <li>Todo partido que aparece después de su fecha límite normal lleva la señal <span class="sem um">⚡ Último momento</span> y su diseño vence el mismo día del partido.</li>
     <li>Por eso es importante la revisión de cada mañana (sección 1).</li>
@@ -257,9 +267,9 @@ td b { white-space: nowrap; }
     <table>
       <thead><tr><th>Cargo</th><th>Qué puede hacer</th></tr></thead>
       <tbody>
-        <tr><td><b>Administrador</b></td><td>Todo lo del Community Manager, ve la campanita de avisos y cancela cualquier ticket.</td></tr>
-        <tr><td><b>Community Manager</b></td><td>Crea tickets, tilda Cancelado (con motivo) y marca la convocatoria a la selección.</td></tr>
-        <tr><td><b>Diseñador</b></td><td>Tilda Completado y Cancelado, usa el botón Copiar y completa los tickets a mano.</td></tr>
+        <tr><td><b>Administrador</b></td><td>Todo lo del Community Manager, ve la campanita de avisos y el conteo de diseños, y cancela cualquier ticket.</td></tr>
+        <tr><td><b>Community Manager</b></td><td>Crea tickets, tilda Cancelado (con motivo), marca la convocatoria a la selección y suspende o reactiva jugadores.</td></tr>
+        <tr><td><b>Diseñador</b></td><td>Crea tickets, tilda Completado y Cancelado, usa el botón Copiar, completa los tickets a mano y ve el conteo de diseños.</td></tr>
       </tbody>
     </table>
   </div>
@@ -272,7 +282,7 @@ td b { white-space: nowrap; }
   <h2 id="mazdesign">8. Qué pedirle a Mazdesign</h2>
   <p>Hay datos que la web no puede cambiar sola y se cargan a mano:</p>
   <ul>
-    <li>Un jugador nuevo, un jugador que deja de estar o un cambio de servicio (Match Day o Contenido).</li>
+    <li>Un jugador nuevo o un cambio de servicio (Match Day o Contenido). Para dar de baja a un jugador no hace falta: el Administrador o el Community Manager lo suspenden desde su ficha (sección 2).</li>
     <li>Un traspaso confirmado.</li>
     <li>Fechas nuevas o corregidas (cumpleaños, aniversarios, fechas de First): conviene mandarlas en el mismo formato del Excel.</li>
     <li>Un estadio con el nombre mal escrito o una cancha nueva.</li>
@@ -283,5 +293,5 @@ td b { white-space: nowrap; }
     <p><b>Contacto:</b> Mazdesign · Gerardo. <span class="nota">(Completar el canal de contacto y el horario de soporte.)</span></p>
   </div>
 
-  <p class="pie">Football First · Manual de operación · Borrador preliminar del 5 de octubre de 2026, preparado por Mazdesign. Algunos puntos se van a ajustar al cerrar el proyecto.</p>
+  <p class="pie">Football First · Manual de operación · Borrador preliminar del 5 de octubre de 2026, actualizado al 30 de noviembre de 2026, preparado por Mazdesign. Algunos puntos se van a ajustar al cerrar el proyecto.</p>
 </main>
